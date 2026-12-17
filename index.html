@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W4TL4LSL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciberlex | Asesoría y Capacitación en Ciberseguridad y Marco Legal Digital</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #0a192f;
+            --secondary: #112240;
+            --accent: #64ffda;
+            --text: #8892b0;
+            --text-light: #ccd6f6;
+            --white: #e6f1ff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header */
+        header {
+            background-color: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(100, 255, 218, 0.1);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+        /* ===== LOGO (actualizado: imagen del escudo CIBER-LEX) ===== */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+        }
+        .logo img {
+            height: 46px;        /* alto fijo => evita CLS */
+            width: auto;
+            display: block;
+            border-radius: 8px;  /* esquinas suaves; quitá esto si el logo ya tiene su forma recortada */
+            transition: transform 0.3s;
+        }
+        .logo:hover img {
+            transform: scale(1.04);
+        }
+        .logo .logo-text {
+            color: var(--white);
+        }
+        .logo .logo-text span {
+            color: var(--accent);
+        }
+        /* =========================================================== */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--accent);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        /* Hero */
+        .hero {
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+        .hero h1 span {
+            color: var(--accent);
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s;
+            margin: 0 10px;
+        }
+        .btn:hover {
+            background-color: rgba(100, 255, 218, 0.1);
+        }
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--primary);
+        }
+        .btn-primary:hover {
+            background-color: #4cd6b3;
+        }
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+        .section-title {
+            font-size: 2rem;
+            color: var(--white);
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent);
+            margin: 10px auto 0;
+        }
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background-color: var(--secondary);
+            padding: 2rem;
+            border-radius: 8px;
+            transition: transform 0.3s;
+            border: 1px solid transparent;
+        }
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+        .service-number {
+            color: var(--accent);
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        .service-card h3 {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+        /* Academy */
+        .academy {
+            background-color: var(--secondary);
+        }
+        .academy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .academy-card {
+            background-color: var(--primary);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .academy-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .academy-card h3 {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+        /* Internet Responsible */
+        .ir-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .ir-content h3 {
+            color: var(--text-light);
+            margin: 2rem 0 1rem;
+        }
+        .ir-content ul {
+            list-style-position: inside;
+            margin-bottom: 1.5rem;
+        }
+        .ir-content li {
+            margin-bottom: 0.5rem;
+        }
+        .highlight-box {
+            background-color: var(--secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            margin: 2rem 0;
+        }
+        /* Stats */
+        .stats {
+            background-color: var(--secondary);
+            padding: 60px 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        .stat-item p {
+            color: var(--text-light);
+        }
+        /* CTA */
+        .cta {
+            text-align: center;
+            padding: 100px 0;
+        }
+        .cta h2 {
+            font-size: 2.5rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+        /* About */
+        .about {
+            background-color: var(--secondary);
+        }
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .about-content p {
+            margin-bottom: 1.5rem;
+        }
+        .about-list {
+            list-style: none;
+            text-align: left;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+        .about-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        .about-list li::before {
+            content: '▹';
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+        }
+        /* Footer */
+        footer {
+            background-color: #020c1b;
+            padding: 60px 0 20px;
+            text-align: center;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            text-align: left;
+        }
+        .footer-section h3 {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        .footer-section p {
+            margin-bottom: 1rem;
+        }
+        .footer-section a {
+            color: var(--text);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+        }
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(100, 255, 218, 0.1);
+            padding-top: 20px;
+            font-size: 0.9rem;
+        }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--secondary);
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+                text-align: center;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .logo img {
+                height: 38px; /* logo más chico en móvil */
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .btn {
+                display: block;
+                margin: 10px auto;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <!-- ===== LOGO con imagen del escudo ===== -->
+                <a href="#" class="logo" aria-label="Ciberlex - Inicio">
+                    <img src="logo-ciberlex.png"
+                         alt="Logo Ciberlex - Seguridad y Derecho Digital"
+                         width="46" height="46"
+                         loading="eager">
+                    <!-- Si preferís imagen + texto, descomentá la siguiente línea:
+                    <span class="logo-text">CL<span>CIBERLEX</span></span>
+                    -->
+                </a>
+                <!-- ====================================== -->
+                <ul class="nav-links">
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#academia">Academia</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                    <li><a href="https://www.instagram.com/contactociberlex/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+                    <li><a href="https://www.facebook.com/profile.php?id=61597104099026" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+                </ul>
+                <button class="menu-toggle">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1>Prevención, Cumplimiento & <span>Evidencia Digital</span></h1>
+            <p>Asesorando y capacitando en cibercrimen, ciberseguridad, datos personales, IA y negocios digitales.</p>
+            <p>Integramos análisis técnico de ciberseguridad y marco normativo digital para proteger organizaciones, profesionales y activos críticos frente a incidentes y riesgos tecnológicos.</p>
+            <div>
+                <a href="https://wa.me/541162583793" class="btn btn-primary">Consultar por WhatsApp</a>
+                <a href="#servicios" class="btn">Explorar servicios</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios">
+        <div class="container">
+            <h2 class="section-title">Nuestros servicios</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">Soluciones integrales en Ciberseguridad y Derecho Digital. En Ciberlex brindamos asesoramiento especializado en ciberdelitos y ciberseguridad organizacional, negocios digitales, protección de datos personales e inteligencia artificial.</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-number">01</div>
+                    <h3>Recuperación y resguardo de cuentas</h3>
+                    <p>¿Perdiste el acceso a una cuenta corporativa o sufriste intrusión en redes sociales? Te asistimos con protocolos técnicos de contención, preservación y reclamo formal.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-number">02</div>
+                    <h3>Investigación y evidencia en Ciberdelitos</h3>
+                    <p>¿Fuiste víctima de una estafa digital, suplantación o acceso indebido? Analizamos rastros, aseguramos evidencia digital con cadena de custodia y acompañamos el proceso.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-number">03</div>
+                    <h3>Consultoría y Compliance en Ciberseguridad</h3>
+                    <p>Diagnóstico de vulnerabilidades, políticas internas de seguridad de la información y alineación con estándares internacionales (ISO 27001 / ISO 27701).</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-number">04</div>
+                    <h3>Blindaje para Negocios Digitales</h3>
+                    <p>¿Estás lanzando una plataforma, SaaS o comercio electrónico? Diseñamos términos y condiciones, contratos tecnológicos y arquitectura preventiva de riesgos.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-number">05</div>
+                    <h3>Protección de Datos Personales</h3>
+                    <p>Adecuación integral a la Ley 25.326 y estándares internacionales de privacidad para empresas que gestionan bases de datos de clientes, usuarios o empleados.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-number">06</div>
+                    <h3>Gobernanza y Riesgos de Inteligencia Artificial</h3>
+                    <p>Implementación segura y responsable de herramientas de IA en organizaciones, control de fuga de información confidencial y cumplimiento regulatorio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academia -->
+    <section id="academia" class="academy">
+        <div class="container">
+            <h2 class="section-title">Capacitación Profesional</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem;">Academia de Formación Ciberlex. Programas prácticos y actualizados para reducir el riesgo humano, fortalecer equipos de trabajo y formar profesionales en seguridad digital y marco normativo.</p>
+            <div class="academy-grid">
+                <div class="academy-card">
+                    <div class="academy-icon">🎓</div>
+                    <h3>Programa de Formación en Ciberseguridad y Derecho Digital</h3>
+                    <p>Talleres y cursos especializados en temas legales vinculados a la Informática, Internet, la IA y las TIC.</p>
+                </div>
+                <div class="academy-card">
+                    <div class="academy-icon">🛡️</div>
+                    <h3>Concientización y Cultura de Seguridad</h3>
+                    <p>Capacitaciones a medida para equipos técnicos y no técnicos, enfocadas en prevención de incidentes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internet Responsable -->
+    <section id="internet-responsable">
+        <div class="container">
+            <h2 class="section-title">Programa de Internet Responsable en Instituciones Educativas</h2>
+            <div class="ir-content">
+                <p style="text-align: center; margin-bottom: 2rem; font-style: italic;">Una iniciativa de Informática Legal para generar conciencia sobre el uso responsable de la tecnología.</p>
+                
+                <p>«Nunca hables con extraños», «no camines por calles oscuras», «no aceptes regalos de desconocidos», «abrigate que hace frío», «cuida tu billetera»… son algunos de los tantos consejos enlatados que, en un mundo donde todo se circunscribía a lo «físico», fueron transmitidos generación tras generación.</p>
+                <br>
+                <p>Sin embargo, el fenomenal cambio cultural que experimentó la humanidad en la última década con la incorporación a la vida cotidiana de Internet, las redes sociales y las TIC, tomó por sorpresa a toda una generación de padres que nunca recibió capacitación alguna sobre cómo enfrentar este fenómeno, y mucho menos sobre cómo enseñarles a sus hijos a vivir su vida digital de manera responsable y segura.</p>
+                <br>
+                <p>Es por ello que Ciberlex creó el <strong>Programa Internet Responsable</strong> con el fin de generar conciencia en el uso responsable de Internet en chicos, jóvenes, adultos y autoridades, mediante charlas de sensibilización y programas educativos especialmente diseñados para colegios, instituciones, empresas y gobiernos.</p>
+
+                <h3>¿A quién está dirigido?</h3>
+                <p>A través de nuestra iniciativa, realizamos Charlas y Programas educativos de sensibilización en el Uso Responsable de Internet diseñados para:</p>
+                <ul>
+                    <li><strong>1) Escuelas e instituciones educativas:</strong> alumnos, padres, docentes y autoridades.</li>
+                    <li><strong>2) Gobiernos provinciales y municipales:</strong> funcionarios públicos, fuerzas de seguridad, jueces y fiscales.</li>
+                    <li><strong>3) Público, empresas, familias y ciudadanía en general.</strong></li>
+                </ul>
+
+                <p>Se pretende lograr un <strong>cambio cultural</strong> sobre la percepción de los riesgos en Internet para poder cuidar la privacidad, la reputación, la seguridad de la información, prevenir y denunciar delitos informáticos como el hostigamiento online (<em>cyberbullying</em>), el acoso sexual extorsivo a menores (<em>grooming</em>), la distribución de pornografía infantil, las estafas informáticas y la suplantación de identidades digitales, entre otros.</p>
+
+                <h3>Público objetivo de las charlas</h3>
+                <ul style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px;">
+                    <li>Alumnos de primaria y secundaria</li>
+                    <li>Docentes, profesores y directivos</li>
+                    <li>Padres y tutores</li>
+                    <li>Ciudadanía en general</li>
+                    <li>Funcionarios públicos (Ejecutivo, Judicial, Legislativo)</li>
+                </ul>
+
+                <h3>Objetivos fundamentales</h3>
+                <ul>
+                    <li>Generar un cambio cultural respecto al cuidado de la privacidad, la imagen, los valores, la convivencia, la sexualidad y la seguridad en Internet para construir una ciudadanía digital responsable.</li>
+                    <li>Generar impacto, sensibilización y conciencia para que las situaciones planteadas se puedan detectar, prevenir, conversar, denunciar e investigar a través de los canales que correspondan.</li>
+                </ul>
+
+                <div class="highlight-box">
+                    <h3>📌 Modalidad y Duración</h3>
+                    <p>Todas las actividades tienen una modalidad <strong>teórico-práctica</strong> con análisis de videos, prácticas, demostraciones en vivo, casos reales, debates y mucha participación activa de los asistentes, mezclando información, humor y momentos de profunda seriedad, empatía y reflexión.</p>
+                    <br>
+                    <p><strong>Duración promedio de cada charla:</strong> 1 hora y 30 minutos.</p>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <a href="https://wa.me/541162583793" class="btn btn-primary">Solicitar este programa para tu institución</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>+20 años</h3>
+                    <p>de experiencia combinada</p>
+                </div>
+                <div class="stat-item">
+                    <h3>Formación de élite</h3>
+                    <p>en Ciberseguridad y Derecho Digital</p>
+                </div>
+                <div class="stat-item">
+                    <h3>Docentes especializados</h3>
+                    <p>comprometidos con la excelencia pedagógica</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2>¿Fuiste víctima de algún ciberdelito o necesitas blindar tu organización?</h2>
+            <p style="margin-bottom: 2rem;">No esperes a que el riesgo se materialice. Actuamos con rapidez, rigor técnico y respaldo legal.</p>
+            <a href="https://wa.me/541162583793" class="btn btn-primary">Contactanos ahora</a>
+        </div>
+    </section>
+
+    <!-- Nosotros -->
+    <section id="nosotros" class="about">
+        <div class="container">
+            <h2 class="section-title">Nosotros</h2>
+            <div class="about-content">
+                <h3 style="color: var(--text-light); margin-bottom: 1.5rem;">Experiencia, rigor técnico y respaldo jurídico</h3>
+                <p>Ciberlex es una institución jurídico-tecnológica especializada en el asesoramiento y formación profesional en cuestiones legales y técnicas vinculadas a la informática, la ciberseguridad y las TIC.</p>
+                <p>Nacimos de la necesidad de encontrar respuestas integrales frente a los desafiantes escenarios que surgen por la utilización de tecnologías emergentes, brindando un puente sólido entre el código y la ley.</p>
+                
+                <ul class="about-list">
+                    <li>Investigación y litigación en Ciberdelitos.</li>
+                    <li>Compliance y consultoría en Ciberseguridad.</li>
+                    <li>Blindaje legal de Negocios Digitales y Startups.</li>
+                    <li>Cumplimiento de Leyes de Protección de Datos.</li>
+                    <li>Gobernanza de Inteligencia Artificial.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CL CIBERLEX</h3>
+                    <p><strong>Seguridad & Derecho Digital</strong></p>
+                    <p>Protegiendo organizaciones, profesionales y activos críticos frente a incidentes y riesgos tecnológicos.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navegación</h3>
+                    <a href="#servicios">Servicios</a>
+                    <a href="#academia">Academia</a>
+                    <a href="#internet-responsable">Programa Internet Responsable</a>
+                    <a href="#nosotros">Nosotros</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <a href="https://wa.me/541162583793">WhatsApp: +54 11 6258-3793</a>
+                    <a href="/cdn-cgi/l/email-protection#a2c1cdccd6c3c1d6cdc1cbc0c7d0cec7dae2c5cfc3cbce8cc1cdcf"><span class="__cf_email__" data-cfemail="8cefe3e2f8edeff8e3efe5eee9fee0e9f4ccebe1ede5e0a2efe3e1">[email&#160;protected]</span></a>
+                    <a href="https://www.instagram.com/contactociberlex/" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+                    <a href="https://www.facebook.com/profile.php?id=61597104099026" target="_blank" rel="noopener noreferrer">📘 Facebook</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2026 Ciberlex. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"29d3050b99b54fd6a983231976ab3a5a","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
